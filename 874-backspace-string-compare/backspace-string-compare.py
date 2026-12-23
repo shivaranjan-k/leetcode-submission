@@ -2,6 +2,7 @@ class Solution:
     def backspaceCompare(self, s: str, t: str) -> bool:
 
         def next_valid(s,end):
+
             backspace = 0
 
             while end >= 0:
@@ -12,9 +13,10 @@ class Solution:
                     backspace -= 1
                 else:
                     break
+                
                 end -= 1
             return end
-        
+
         ps = len(s) - 1
         pt = len(t) - 1
 
@@ -22,7 +24,7 @@ class Solution:
 
             ps = next_valid(s,ps)
             pt = next_valid(t,pt)
-
+            
             if ps < 0 and pt < 0:
                 return True
             elif ps < 0 or pt < 0:
@@ -34,12 +36,6 @@ class Solution:
             pt -= 1
         
         return True
-
-
-        
-
-
-
 
 
         
