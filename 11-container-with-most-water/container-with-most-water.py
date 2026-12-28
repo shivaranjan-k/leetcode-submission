@@ -9,18 +9,17 @@ class Solution:
 
             h = min(height[left],height[right])
             w = right - left
-            curr = h * w
-            ans = max(curr,ans)
+            res = h * w
 
-            if height[left] == height[right]:
+            ans = max(res,ans)
+
+            if height[right] == height[left]:
                 right -= 1
                 left += 1
             elif height[left] < height[right]:
                 left += 1
             else:
                 right -= 1
+        
         return ans
-            
-
-
         
