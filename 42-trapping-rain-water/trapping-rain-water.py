@@ -1,12 +1,10 @@
 class Solution:
     def trap(self, height: list[int]) -> int:
-        
+
         left = 0
         right = len(height) - 1
-
         leftmax = 0
         rightmax = 0
-
         summ = 0
 
         while left < right:
@@ -18,10 +16,22 @@ class Solution:
                 else:
                     summ += leftmax - height[left]
                 left += 1
+            
             else:
+
                 if height[right] >= rightmax:
                     rightmax = height[right]
                 else:
                     summ += rightmax - height[right]
+
                 right -= 1
         return summ
+
+
+
+
+
+
+
+
+        
